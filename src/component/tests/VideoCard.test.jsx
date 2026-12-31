@@ -50,10 +50,16 @@ describe("VideoCard", () => {
   });
 
   it("renders grid type correctly", () => {
+    // 스냅샷의 "1년 전" 문구가 현재 시각에 따라 바뀌지 않도록 기준 시각을 고정
+    jest.useFakeTimers("modern");
+    jest.setSystemTime(new Date("2024-10-01T12:00:00Z"));
+
     const { asFragment } = render(
       withRouter(<Route path="/" element={<VideoCard video={mockVideo} />} />)
     );
 
     expect(asFragment()).toMatchSnapshot();
+
+    jest.useRealTimers();
   });
 });
